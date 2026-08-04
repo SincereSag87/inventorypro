@@ -1,1 +1,0 @@
-{"root":["./src/db.ts","./src/index.ts","./src/lib/asynchandler.ts","./src/lib/inventory.ts","./src/routes/customers.ts","./src/routes/inventory.ts","./src/routes/orders.ts","./src/routes/products.ts","./src/routes/suppliers.ts","./src/routes/team.ts","./src/routes/warehouses.ts"],"version":"6.0.3"}
