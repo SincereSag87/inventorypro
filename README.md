@@ -1,6 +1,6 @@
 # React + TypeScript + Vite
 
-**Live demo:** https://inventorypro-seven.vercel.app/
+**Live demo:** https://inventorypro-gray.vercel.app/
 
 ## Architecture
 
@@ -41,7 +41,7 @@ Alternatively, skip Docker entirely and point `DATABASE_URL` at a free [Neon](ht
 
 **Backend (Render)**
 1. New → Blueprint, point it at this repo — Render reads [`render.yaml`](./render.yaml) and configures the `server/` service automatically (root directory, build/start commands).
-2. Set the `DATABASE_URL` env var to the Neon connection string, and `CORS_ORIGIN` to your Vercel frontend URL (e.g. `https://inventorypro-seven.vercel.app`).
+2. Set the `DATABASE_URL` env var to the Neon connection string, and `CORS_ORIGIN` to your Vercel frontend URL, no trailing slash (e.g. `https://inventorypro-gray.vercel.app`).
 3. On first deploy, `npm run start` runs `prisma migrate deploy` automatically. Run `npm run seed` once from your machine against the same `DATABASE_URL` to populate demo data.
 
 **Frontend (Vercel)**
