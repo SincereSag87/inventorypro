@@ -1,0 +1,113 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  id           String        @id @default(cuid())
+  sku          String        @unique
+  name         String
+  category     String
+  price        Float
+  supplier     String
+  updatedAt    DateTime      @updatedAt
+  stockRecords StockRecord[]
+
+  @@map("products")
+}
+
+model Customer {
+  id            String   @id @default(cuid())
+  name          String
+  email         String
+  phone         String
+  location      String
+  segment       String
+  status        String
+  totalOrders   Int      @default(0)
+  lifetimeValue Float    @default(0)
+
+  @@map("customers")
+}
+
+model Supplier {
+  id          String @id @default(cuid())
+  name        String
+  contactName String
+  email       String
+  phone       String
+  category    String
+  location    String
+  status      String
+
+  @@map("suppliers")
+}
+
+model Warehouse {
+  id           String        @id @default(cuid())
+  name         String
+  shortName    String
+  location     String
+  manager      String
+  capacity     Int
+  status       String
+  stockRecords StockRecord[]
+
+  @@map("warehouses")
+}
+
+// Per-product, per-warehouse on-hand quantity. This is the single source of
+// truth for stock levels; Product itself carries no quantity field.
+model StockRecord {
+  id          String    @id @default(cuid())
+  productId   String
+  warehouseId String
+  quantity    Int
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, warehouseId])
+  @@map("stock_records")
+}
+
+model Order {
+  id          String          @id @default(cuid())
+  orderNumber String          @unique
+  customerId  String
+  customerName String
+  status      String
+  orderDate   String
+  items       OrderLineItem[]
+
+  @@map("orders")
+}
+
+// Line items are historical snapshots (name/sku/price copied at order time),
+// so they intentionally do not carry a foreign key to Product — a product
+// can be edited or deleted later without altering past order history.
+model OrderLineItem {
+  id          String @id @default(cuid())
+  orderId     String
+  productId   String
+  productName String
+  sku         String
+  quantity    Int
+  unitPrice   Float
+  order       Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("order_line_items")
+}
+
+model TeamMember {
+  id     String @id @default(cuid())
+  name   String
+  email  String
+  role   String
+  status String
+
+  @@map("team_members")
+}
