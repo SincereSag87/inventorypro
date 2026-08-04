@@ -1,0 +1,23 @@
+name: inventorypro
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: inventorypro
+      POSTGRES_PASSWORD: inventorypro
+      POSTGRES_DB: inventorypro
+    ports:
+      - '5433:5432'
+    volumes:
+      - inventorypro-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U inventorypro']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  inventorypro-postgres-data:
+    name: inventorypro-postgres-data
