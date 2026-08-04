@@ -1,0 +1,14 @@
+.adjust-stock-summary {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--color-text);
+}
+
+.adjust-stock-summary span {
+  color: var(--color-text-muted);
+}
+
+.adjust-stock-current {
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
