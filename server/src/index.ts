@@ -11,7 +11,20 @@ import teamRouter from './routes/team.js'
 const app = express()
 const PORT = Number(process.env.PORT) || 4000
 
-app.use(cors())
+// CORS_ORIGIN is a comma-separated allowlist (e.g. your Vercel production
+// URL, plus localhost for local frontend dev against a deployed API).
+// Left unset, all origins are allowed — fine for local dev, not for prod.
+const allowedOrigins = process.env.CORS_ORIGIN?.split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
+app.use(
+  cors(
+    allowedOrigins && allowedOrigins.length > 0
+      ? { origin: allowedOrigins }
+      : undefined,
+  ),
+)
 app.use(express.json())
 
 app.get('/api/health', (_req, res) => {
