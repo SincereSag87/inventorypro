@@ -10,12 +10,15 @@
 
 ## Local development
 
-Two servers, run in separate terminals:
+Needs a local Postgres — `server/docker-compose.yml` provides one (Docker Desktop must be running). Three terminals:
 
 ```bash
-# Backend (http://localhost:4000)
+# Postgres (localhost:5433)
 cd server
-cp .env.example .env      # fill in DATABASE_URL with a Postgres connection string
+docker compose up -d
+
+# Backend (http://localhost:4000)
+cp .env.example .env      # defaults already match the docker-compose db above
 npm install
 npx prisma migrate dev
 npm run seed
@@ -26,6 +29,10 @@ cp .env.example .env       # defaults to http://localhost:4000/api, adjust if ne
 npm install
 npm run dev
 ```
+
+Alternatively, skip Docker entirely and point `DATABASE_URL` at a free [Neon](https://neon.tech) database instead — same commands, minus the `docker compose up -d` step.
+
+> The compose project is explicitly named `inventorypro` (see the top-level `name:` key in `docker-compose.yml`). Don't remove that — Docker Compose otherwise derives the project name from the directory (`server`), which silently collides with any other project that also has its compose file in a folder called `server`.
 
 ## Deploying
 
